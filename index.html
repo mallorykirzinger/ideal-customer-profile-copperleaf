@@ -1,0 +1,860 @@
+ICP HTML
+
+
+Gabriela Cisneros
+
+​
+Mallory Kirzinger​
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>IFS Copperleaf — Ideal Customer Profile</title>
+
+<link href=https://fonts.googleapis.com/css2?family=Euclid+Circular+A:wght@300;400;500;600;700&display=swap rel="stylesheet">
+
+<style>
+
+:root {
+
+  --bg:         #12082A;
+
+  --bg-card:    #1C0F35;
+
+  --bg-raised:  #231545;
+
+  --purple:     #8427E2;
+
+  --lilac:      #CD92FF;
+
+  --blue:       #72C9F8;
+
+  --green:      #33FF94;
+
+  --fuchsia:    #E00072;
+
+  --text:       #FFFFFF;
+
+  --body:       #D4DCEB;
+
+  --muted:      #7B8BA4;
+
+  --border:     rgba(205,146,255,0.1);
+
+  --font: 'Euclid Circular A', 'Century Gothic', sans-serif;
+
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body { font-family: var(--font); background: var(--bg); color: var(--text); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+
+ 
+
+.nav {
+
+  background: rgba(18,8,42,0.95); backdrop-filter: blur(16px);
+
+  border-bottom: 1px solid var(--border);
+
+  position: sticky; top: 0; z-index: 200;
+
+}
+
+.nav-inner {
+
+  max-width: 1280px; margin: 0 auto; padding: 0 40px;
+
+  display: flex; align-items: center; justify-content: space-between;
+
+}
+
+.nav-brand { display: flex; align-items: center; gap: 10px; padding: 14px 0; }
+
+.nav-logo { height: 26px; width: auto; }
+
+.nav-logo-fb { font-size: 14px; font-weight: 600; color: var(--text); display: none; }
+
+ 
+
+.nav-tag {
+
+  padding: 3px 10px; border-radius: 999px;
+
+  background: rgba(132,39,226,0.25); border: 1px solid rgba(132,39,226,0.4);
+
+  font-size: 10px; font-weight: 600; letter-spacing: 0.05em;
+
+  text-transform: uppercase; color: var(--lilac);
+
+}
+
+ 
+
+.hero { border-bottom: 1px solid var(--border); padding: 44px 40px 40px; position: relative; overflow: hidden; }
+
+.hero::before {
+
+  content: ''; position: absolute; inset: 0;
+
+  background-image: linear-gradient(rgba(205,146,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(205,146,255,0.03) 1px, transparent 1px);
+
+  background-size: 52px 52px; pointer-events: none;
+
+}
+
+.hero::after {
+
+  content: ''; position: absolute; right: -80px; top: -80px;
+
+  width: 480px; height: 480px; border-radius: 50%;
+
+  background: radial-gradient(circle, rgba(132,39,226,0.14) 0%, transparent 68%); pointer-events: none;
+
+}
+
+.hero-inner { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 0; position: relative; z-index: 1; }
+
+.hero-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lilac); opacity: 0.65; margin-bottom: 12px; }
+
+.hero h1 { font-size: clamp(24px, 3vw, 38px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; color: var(--text); margin-bottom: 10px; }
+
+.hero h1 em { font-style: normal; background: linear-gradient(110deg, #CD92FF 0%, #8427E2 55%, #72C9F8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+.hero p { font-size: 14px; color: var(--muted); max-width: 480px; line-height: 1.7; }
+
+.hero-stats { display: flex; flex-direction: row; gap: 12px; margin-top: 32px; }
+
+.stat { flex: 1; background: rgba(54,0,101,0.35); border: 1px solid rgba(205,146,255,0.14); border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; justify-content: center; transition: border-color 0.15s; }
+
+.stat:hover { border-color: rgba(205,146,255,0.3); }
+
+.stat-n { font-size: 26px; font-weight: 700; letter-spacing: -0.03em; color: var(--lilac); line-height: 1; margin-bottom: 6px; }
+
+.stat-l { font-size: 11px; color: var(--muted); font-weight: 400; line-height: 1.4; }
+
+ 
+
+.howto { border-bottom: 1px solid var(--border); background: rgba(132,39,226,0.06); padding: 16px 40px; }
+
+.howto-inner { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+
+.howto-step { display: flex; align-items: flex-start; gap: 10px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+.howto-num { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; margin-top: 1px; background: rgba(205,146,255,0.12); border: 1px solid rgba(205,146,255,0.25); font-size: 9px; font-weight: 700; color: var(--lilac); display: flex; align-items: center; justify-content: center; }
+
+.howto-step b { color: var(--body); font-weight: 500; }
+
+ 
+
+.filters { background: rgba(18,8,42,0.96); border-bottom: 1px solid var(--border); padding: 0 40px; position: sticky; top: 55px; z-index: 400; backdrop-filter: blur(12px); }
+
+.filters-inner { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; overflow: visible; position: relative; }
+
+.filter-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); position: static; }
+
+.filter-row:last-child { border-bottom: none; }
+
+.filter-row-label { font-size: 10px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); white-space: nowrap; min-width: 72px; }
+
+ 
+
+.dd-wrap { position: relative; display: inline-block; z-index: 1000; }
+
+.dd-btn { display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,0.04); border: 1px solid rgba(205,146,255,0.2); color: var(--text); font-family: var(--font); font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap; transition: border-color 0.15s; user-select: none; }
+
+.dd-btn:hover { border-color: rgba(205,146,255,0.45); }
+
+.dd-btn.active { background: rgba(132,39,226,0.2); border-color: var(--purple); color: var(--lilac); }
+
+.dd-btn.active-reg { background: rgba(114,201,248,0.12); border-color: var(--blue); color: var(--blue); }
+
+.dd-caret { font-size: 9px; opacity: 0.6; transition: transform 0.15s; flex-shrink: 0; }
+
+.dd-menu { display: none; position: fixed; z-index: 99999; min-width: 220px; background: #1C0B42; border: 1px solid rgba(205,146,255,0.3); border-radius: 8px; overflow-y: auto; max-height: 340px; box-shadow: 0 8px 32px rgba(0,0,0,0.9); }
+
+.dd-menu.floating { display: block; }
+
+.dd-option { padding: 9px 16px; font-size: 12px; font-weight: 500; color: var(--body); cursor: pointer; transition: background 0.1s; white-space: nowrap; }
+
+.dd-option:hover { background: rgba(132,39,226,0.2); }
+
+.dd-option.selected { color: var(--lilac); font-weight: 600; }
+
+.dd-option.selected::before { content: "✓ "; font-size: 10px; }
+
+.dd-group-label { padding: 8px 16px 4px; font-size: 9px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border-top: 1px solid rgba(205,146,255,0.1); }
+
+.dd-group-label:first-child { border-top: none; }
+
+.filter-meta { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+
+.f-count { font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+.f-count b { color: var(--lilac); }
+
+.clear-btn { font-size: 11px; font-weight: 500; color: var(--muted); background: none; border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; cursor: pointer; font-family: var(--font); transition: all 0.15s; display: none; }
+
+.clear-btn:hover { color: var(--text); border-color: rgba(205,146,255,0.4); }
+
+.clear-btn.show { display: block; }
+
+.filter-hint { max-width: 1280px; margin: 0 auto; padding: 6px 0 8px; font-size: 11px; color: var(--muted); display: none; }
+
+.filter-hint.show { display: block; }
+
+ 
+
+.grid-wrap { max-width: 1280px; margin: 0 auto; padding: 28px 40px 80px; }
+
+.icp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+
+ 
+
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color 0.15s, box-shadow 0.15s; display: flex; flex-direction: column; }
+
+.card:hover { border-color: rgba(205,146,255,0.28); box-shadow: 0 8px 32px rgba(132,39,226,0.15); }
+
+.card.hidden { display: none; }
+
+.c-strip { height: 3px; }
+
+.c-strip.cur  { background: linear-gradient(90deg, var(--purple), var(--blue)); }
+
+.c-strip.next { background: linear-gradient(90deg, var(--green), var(--blue)); }
+
+.c-body { padding: 20px 22px; flex: 1; display: flex; flex-direction: column; gap: 16px; }
+
+.c-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+
+.c-title { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; color: var(--text); }
+
+.c-sub   { font-size: 12px; color: var(--lilac); margin-top: 3px; opacity: 0.8; }
+
+.tag-col { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; flex-shrink: 0; }
+
+.tag { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 10px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+
+.t-reg  { background: rgba(114,201,248,0.1);  color: var(--blue);  border: 1px solid rgba(114,201,248,0.22); }
+
+.t-cur  { background: rgba(132,39,226,0.18); color: var(--lilac); border: 1px solid rgba(132,39,226,0.3); }
+
+.t-next { background: rgba(51,255,148,0.1);  color: var(--green); border: 1px solid rgba(51,255,148,0.25); }
+
+.c-label { font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+
+.fit-row { display: flex; gap: 6px; }
+
+.fit-item { flex: 1; padding: 8px 10px; border-radius: 7px; }
+
+.fit-item.good { background: rgba(51,255,148,0.08); border: 1px solid rgba(51,255,148,0.2); }
+
+.fit-item.bad  { background: rgba(224,0,114,0.08);  border: 1px solid rgba(224,0,114,0.18); }
+
+.trigger-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+
+.trigger-list li { font-size: 12.5px; color: var(--body); line-height: 1.5; padding-left: 14px; position: relative; }
+
+.trigger-list li::before { content: ''; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--purple); }
+
+.champion-row { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 8px; background: var(--bg-raised); border: 1px solid var(--border); }
+
+.champ-role { font-size: 12px; font-weight: 600; color: var(--lilac); line-height: 1.2; }
+
+.champ-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+.c-message { font-size: 12.5px; color: var(--body); line-height: 1.65; padding: 11px 13px; border-radius: 8px; background: rgba(132,39,226,0.08); border-left: 3px solid var(--purple); }
+
+.empty { grid-column: 1/-1; text-align: center; padding: 72px 20px; color: var(--muted); }
+
+.empty h3 { font-size: 17px; font-weight: 500; color: var(--body); margin-bottom: 8px; }
+
+ 
+
+.footer { border-top: 1px solid var(--border); background: var(--bg-card); text-align: center; padding: 24px 40px; }
+
+.footer img { height: 24px; opacity: 0.6; }
+
+.footer p { font-size: 11px; color: var(--muted); margin-top: 8px; }
+
+.footer-fb { font-size: 14px; font-weight: 600; color: var(--muted); display: none; }
+
+ 
+
+@media (max-width: 720px) {
+
+  .nav-inner, .hero, .howto, .filters, .grid-wrap, .footer { padding-left: 20px; padding-right: 20px; }
+
+  .hero-stats { margin-top: 24px; flex-wrap: wrap; }
+
+  .stat { min-width: 140px; }
+
+  .icp-grid { grid-template-columns: 1fr; }
+
+}
+
+ 
+
+.hero-cta { margin-top: 28px; max-width: 560px; width: 100%; }
+
+.cta-banner { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 12px; background: linear-gradient(90deg, rgba(30,15,58,0.95) 0%, rgba(42,22,80,0.9) 100%); border: 1px solid rgba(205,146,255,0.18); box-shadow: 0 0 0 1px rgba(205,146,255,0.06), 0 4px 24px rgba(0,0,0,0.3); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s; cursor: pointer; }
+
+.cta-banner:hover { border-color: rgba(239,88,41,0.5); box-shadow: 0 0 24px rgba(239,88,41,0.12), 0 4px 24px rgba(0,0,0,0.3); }
+
+.cta-banner-icon { font-size: 24px; flex-shrink: 0; line-height: 1; }
+
+.cta-banner-text { flex: 1; min-width: 0; }
+
+.cta-banner-title { font-size: 14px; font-weight: 700; color: #FFFFFF; letter-spacing: -0.01em; line-height: 1.2; }
+
+.cta-banner-action { font-size: 13px; font-weight: 700; color: #EF5829; white-space: nowrap; flex-shrink: 0; letter-spacing: -0.01em; transition: color 0.15s; }
+
+.cta-banner:hover .cta-banner-action { color: #F57245; }
+
+ 
+
+/* ── VALIDATOR SECTION ── */
+
+ 
+
+</style>
+
+</head>
+
+<body>
+
+ 
+
+<nav class="nav">
+
+  <div class="nav-inner">
+
+    <div class="nav-brand">
+
+      <img src=https://d6a9a6a4.delivery.rocketcdn.me/wp-content/uploads/2025/05/IFSCopperleafLogo_Wht_507x160px-1-300x95.png class="nav-logo" alt="IFS Copperleaf" onerror="this.style.display='none';document.getElementById('nfb').style.display='block'">
+
+      <span id="nfb" class="nav-logo-fb">IFS Copperleaf</span>
+
+      <span class="nav-tag">ICP</span>
+
+    </div>
+
+ 
+
+  </div>
+
+</nav>
+
+ 
+
+<div class="hero">
+
+  <div class="hero-inner">
+
+    <div>
+
+      <div class="hero-label">Sales Reference · IFS Copperleaf</div>
+
+      <h1>Who we sell to.<br><em>Ideal Customer Profile.</em></h1>
+
+      <p>Use this to qualify accounts fast — is this the right type of organization, the right size, the right moment? Each card tells you the fit signals, who to find, and the one message that lands.</p>
+
+      <div class="hero-cta">
+
+        <a class="cta-banner" href=​pdf icon IFS Copperleaf — Ideal Customer Profile 2026.pdf target="_blank" rel="noopener">
+
+          <div class="cta-banner-icon">📄</div>
+
+          <div class="cta-banner-text"><div class="cta-banner-title">IFS Copperleaf ICP 2026</div></div>
+
+          <div class="cta-banner-action">Download deck →</div>
+
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="hero-stats">
+
+      <div class="stat"><div class="stat-n">15</div><div class="stat-l">industry profiles</div></div>
+
+      <div class="stat"><div class="stat-n">4</div><div class="stat-l">global regions</div></div>
+
+      <div class="stat"><div class="stat-n">$1B+</div><div class="stat-l">typical revenue threshold</div></div>
+
+    </div>
+
+  </div>
+
+</div>
+
+ 
+
+<div class="howto">
+
+  <div class="howto-inner">
+
+    <div class="howto-step"><span class="howto-num">1</span><span>Toggle <b>Current / Next industries</b> using the scope filter</span></div>
+
+    <div class="howto-step"><span class="howto-num">2</span><span>Filter by <b>region</b> or <b>industry</b> to narrow down</span></div>
+
+    <div class="howto-step"><span class="howto-num">3</span><span>Each card shows <b>fit signals, triggers, champion, and message</b> — everything you need at a glance</span></div>
+
+    <div class="howto-step"><span class="howto-num">4</span><span>To validate an account, open a <b>Claude chat</b> and ask — "Is [company] a fit for Copperleaf?" — the ICP skill will score it automatically</span></div>
+
+  </div>
+
+</div>
+
+ 
+
+<div class="filters">
+
+  <div class="filters-inner">
+
+    <div class="filter-row">
+
+      <span class="filter-row-label">Industry</span>
+
+      <div class="dd-wrap" id="dd-ind">
+
+        <div class="dd-btn" onclick="ddToggle(this, event)">
+
+          <span id="dd-ind-label">All Industries</span><span class="dd-caret">▼</span>
+
+        </div>
+
+        <div class="dd-menu">
+
+          <div class="dd-option selected" data-f="ind" data-v="all">All Industries</div>
+
+          <div class="dd-group-label">Current</div>
+
+          <div class="dd-option" data-f="ind" data-v="Electric">Electric T&amp;D</div>
+
+          <div class="dd-option" data-f="ind" data-v="Gas T&D">Gas T&amp;D</div>
+
+          <div class="dd-option" data-f="ind" data-v="O&G Midstream">O&amp;G Midstream</div>
+
+          <div class="dd-option" data-f="ind" data-v="Rail">Rail</div>
+
+          <div class="dd-option" data-f="ind" data-v="Water-uki">Water (UK&amp;I)</div>
+
+          <div class="dd-option" data-f="ind" data-v="Airports">Airports</div>
+
+          <div class="dd-group-label">Next Industries</div>
+
+          <div class="dd-option" data-f="ind" data-v="Water">Water (AMER / EUR)</div>
+
+          <div class="dd-option" data-f="ind" data-v="Generation">Generation</div>
+
+          <div class="dd-option" data-f="ind" data-v="Nuclear">Small Nuclear</div>
+
+          <div class="dd-option" data-f="ind" data-v="Mining">Mining</div>
+
+          <div class="dd-option" data-f="ind" data-v="Roads">Roads &amp; Highways</div>
+
+          <div class="dd-option" data-f="ind" data-v="Transit">Transit &amp; Metro</div>
+
+          <div class="dd-option" data-f="ind" data-v="O&G Downstream">O&amp;G Downstream</div>
+
+        </div>
+
+      </div>
+
+      <div class="dd-wrap" id="dd-scope">
+
+        <div class="dd-btn" onclick="ddToggle(this, event)">
+
+          <span id="dd-scope-label">Current + Next</span><span class="dd-caret">▼</span>
+
+        </div>
+
+        <div class="dd-menu">
+
+          <div class="dd-option selected" data-f="scope" data-v="all">Current + Next</div>
+
+          <div class="dd-option" data-f="scope" data-v="current">Current only</div>
+
+          <div class="dd-option" data-f="scope" data-v="next">Next industries only</div>
+
+        </div>
+
+      </div>
+
+      <div class="filter-meta">
+
+        <span class="f-count">Showing <b id="count">0</b> profiles</span>
+
+        <button class="clear-btn" id="clear-btn" onclick="clearAll()">Clear</button>
+
+      </div>
+
+    </div>
+
+    <div class="filter-row">
+
+      <span class="filter-row-label">Region</span>
+
+      <div class="dd-wrap" id="dd-region">
+
+        <div class="dd-btn" onclick="ddToggle(this, event)">
+
+          <span id="dd-region-label">All Regions</span><span class="dd-caret">▼</span>
+
+        </div>
+
+        <div class="dd-menu">
+
+          <div class="dd-option selected" data-f="region" data-v="all">All Regions</div>
+
+          <div class="dd-option" data-f="region" data-v="AMER">AMER</div>
+
+          <div class="dd-option" data-f="region" data-v="EUR">Europe</div>
+
+          <div class="dd-option" data-f="region" data-v="APJ">APJ</div>
+
+          <div class="dd-option" data-f="region" data-v="MEA">MEA</div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="filter-hint" id="fhint"></div>
+
+</div>
+
+ 
+
+<div class="grid-wrap">
+
+  <div class="icp-grid" id="grid"></div>
+
+</div>
+
+ 
+
+ 
+
+<div class="footer">
+
+  <img src=https://d6a9a6a4.delivery.rocketcdn.me/wp-content/uploads/2025/05/IFSCopperleafLogo_Wht_507x160px-1-300x95.png alt="IFS Copperleaf" onerror="this.style.display='none';document.querySelector('.footer-fb').style.display='block'">
+
+  <div class="footer-fb">IFS Copperleaf</div>
+
+  <p>Ideal Customer Profile · Sales Reference · Confidential</p>
+
+</div>
+
+ 
+
+<script>
+
+ 
+
+const DATA = [
+
+  { id:"elec", title:"Electric T&D Utility", sub:"Transmission & Distribution", regions:["AMER","EUR","APJ","MEA"], ind:["Electric"], next:false, fit:{ size:"$1B+ revenue, multi-BU regulated utility", capital:"$200M–$5B+/yr capital program" }, good:["Large regulated utility with multi-BU structure","Rate case or regulatory filing due or in progress","Wildfire, resilience, or grid modernization mandate"], bad:["Single-asset or small unregulated utility","No dedicated capital planning function","Planning done entirely by an external consultant"], triggers:["Upcoming rate case or regulatory filing","Wildfire / resilience compliance mandate","Net-zero investment pressure across T&D and generation","Aging infrastructure driving unquantified risk accumulation"], champion:"VP Capital Planning or SVP Asset Management", champDesc:"Owns the planning problem — has the pain and needs the defensibility", message:"Every investment decision traceable from asset condition to rate case — with the audit trail that holds up to regulators and the capital efficiency the CFO is demanding." },
+
+  { id:"gas", title:"Gas T&D Utility", sub:"Transmission & Distribution", regions:["AMER","EUR","APJ","MEA"], ind:["Gas T&D"], next:false, fit:{ size:"$500M+ revenue, regulated gas network", capital:"Large asset replacement and safety program" }, good:["Regulated gas network with mandatory safety or integrity program","Upcoming price control or rate case filing","Bare steel / cast iron pipeline replacement backlog"], bad:["Small distribution-only operator without capital planning team","All investment decisions made by regulator with no internal optimization"], triggers:["Safety or integrity compliance mandate","Rate case or price control filing","Pipeline replacement cycle underway","Hydrogen transition adding investment complexity"], champion:"VP Capital Planning or VP Asset Management", champDesc:"Needs to defend safety investment allocation to regulators", message:"Safety and integrity investment on the same economic scale as everything else — so every dollar is defensible and no regulator can challenge the prioritization logic." },
+
+  { id:"ogmid", title:"O&G Midstream", sub:"Pipeline Transmission", regions:["AMER","EUR","APJ","MEA"], ind:["O&G Midstream"], next:false, fit:{ size:"$1B+ asset base, PHMSA / HSE regulated", capital:"Large non-discretionary integrity program" }, good:["Pipeline operator with PHMSA or equivalent regulatory obligations","Competing capital requests across multiple pipeline systems","Enterprise-wide risk view currently absent or spreadsheet-based"], bad:["Small operator with single pipeline system","Integrity decisions fully outsourced to engineering firm"], triggers:["PHMSA or equivalent compliance mandate","Budget constraint forcing cross-system prioritization","Regulatory audit or inspection pressure","Aging pipeline infrastructure accelerating risk"], champion:"VP Asset Integrity or VP Capital Planning", champDesc:"Under pressure to prove optimal integrity spend to regulators", message:"Quantified risk reduction across every pipeline system — with the traceable documentation PHMSA expects and the scenario agility to respond when budgets shift." },
+
+  { id:"rail", title:"Rail Network Operator", sub:"AMER & Europe", regions:["AMER","EUR"], ind:["Rail"], next:false, fit:{ size:"National or large regional rail infrastructure manager", capital:"$500M+ government-funded capital program" }, good:["Infrastructure manager (not just operator) with renewal backlog","Government or regulator requires defensible investment justification","Multi-asset-class portfolio: track, signalling, structures, rolling stock"], bad:["Passenger operator without infrastructure ownership","Fully privatized with no regulatory oversight of capital spend"], triggers:["Government-mandated safety or renewal program","Funding body scrutiny of capital allocation","Electrification or decarbonization investment planning","Deferred maintenance backlog becoming a safety liability"], champion:"Head of Asset Management or Capital Program Director", champDesc:"Needs to justify investment trade-offs to government funders", message:"One defensible investment plan across every asset class — with the evidence trail that satisfies funding bodies and the flexibility to re-prioritize when conditions change." },
+
+  { id:"water-uki", title:"Water & Wastewater", sub:"UK & Ireland", regions:["EUR"], ind:["Water-uki"], next:false, fit:{ size:"UK Ofwat-regulated water company", capital:"£100M+ AMP capital program (PR24 / AMP8)" }, good:["Ofwat-regulated company in active AMP cycle","Rate review or PR submission upcoming","Storm overflow or leakage compliance investment required"], bad:["Unregulated water operator","No defined AMP capital planning cycle"], triggers:["PR24 / AMP8 capital program delivery","Ofwat scrutiny of capital efficiency and serviceability","Storm overflow compliance (WINEP)","Leakage reduction or resilience mandates"], champion:"Asset Strategy Director or Capital Delivery Director", champDesc:"Accountable for AMP delivery and Ofwat defensibility", message:"Ofwat-ready investment plans built on traceable, risk-based logic — so every project in the AMP submission can be defended line by line." },
+
+  { id:"airports", title:"International Airport", sub:"Europe", regions:["EUR"], ind:["Airports"], next:false, fit:{ size:"Large hub or major regional airport, regulated or listed", capital:"£/€100M+ capital program" }, good:["Regulated airport with CAA or equivalent oversight","Multi-asset capital program: runways, terminals, utilities, airside","Safety and capacity investment competing for same budget"], bad:["Small regional airport without dedicated capital planning","Airport operator with no ownership of physical infrastructure"], triggers:["CAA regulatory cycle (Q6 / equivalent)","Capacity expansion or post-COVID capital rebuild","Net-zero or sustainability compliance investment","Safety case renewal requirements"], champion:"Head of Asset Management or Capital Investment Director", champDesc:"Needs defensible trade-offs across safety, capacity, and sustainability", message:"Defensible investment trade-offs across safety, capacity, and sustainability — in a single plan the board and regulator can both stand behind." },
+
+  { id:"water-amer", title:"Water & Wastewater", sub:"AMER", regions:["AMER"], ind:["Water"], next:true, fit:{ size:"Large municipal or investor-owned utility, EPA regulated", capital:"$100M+ capital program" }, good:["EPA LCRR lead line replacement mandate in scope","Rate case or state regulatory filing upcoming","Large municipal authority or major IOU"], bad:["Small rural utility without dedicated capital team","Fully outsourced planning with no internal decision authority"], triggers:["EPA lead service line replacement mandate (LCRR)","Rate case pressure and infrastructure renewal backlog","Climate resilience or drought investment planning"], champion:"Asset Management Director or Capital Planning Manager", champDesc:"Accountable for EPA compliance and capital defensibility", message:"Risk-based capital plans that satisfy EPA requirements and give the rate case a defensible, evidence-backed foundation." },
+
+  { id:"water-eur", title:"Water & Wastewater", sub:"Continental Europe", regions:["EUR"], ind:["Water"], next:true, fit:{ size:"Large municipal or national water utility, EU regulated", capital:"€50M+ capital program" }, good:["Subject to EU Water Framework Directive compliance investment","Public funder requires evidence-based capital justification","Multi-asset portfolio: water, wastewater, drainage"], bad:["Small utility with single asset class and no capital planning function"], triggers:["EU WFD compliance investment","Public funding accountability requirements","Climate resilience, flood management, or PFAS remediation","Infrastructure renewal backlog"], champion:"Asset Management Director", champDesc:"Needs to justify public capital spend to government funders", message:"Transparent, evidence-based investment prioritization that satisfies public funding accountability and environmental compliance in one auditable process." },
+
+  { id:"gen-ipp", title:"Generation — IPPs", sub:"Global", regions:["AMER","EUR","APJ","MEA"], ind:["Generation"], next:true, fit:{ size:"Large IPP or vertically integrated utility, multi-technology fleet", capital:"$500M+ annual generation capex" }, good:["Thermal fleet in active transition to renewables","Investor or board demanding defensible capital allocation","Multiple generation asset classes competing for budget"], bad:["Single-technology operator without portfolio trade-off complexity","Asset-light operator that owns no generation infrastructure"], triggers:["Thermal-to-renewables transition creating competing capital requests","Investor pressure on capital efficiency","Capacity market or CfD mechanisms driving investment timing"], champion:"VP Asset Management (Generation) or VP Capital Planning", champDesc:"Needs to defend generation investment trade-offs to board and investors", message:"Portfolio-level investment optimization across generation assets — balancing reliability, transition risk, and financial return with full traceability." },
+
+  { id:"gen-ren", title:"Generation — Renewables", sub:"Global", regions:["AMER","EUR","APJ","MEA"], ind:["Generation"], next:true, fit:{ size:"Large renewables developer / operator, maturing fleet", capital:"Significant O&M and reinvestment capital" }, good:["Fleet approaching end of initial design life (repowering decisions)","Rapid growth requiring scalable planning process","ESG reporting requiring traceable investment alignment"], bad:["Early-stage developer with no operational assets","Fleet entirely within warranty with no reinvestment decisions pending"], triggers:["Asset life extension vs. repowering decisions","Fleet growth outpacing current planning process","Grid connection or permitting constraints affecting investment timing"], champion:"Head of Asset Management or Head of Capital Planning", champDesc:"Needs consistent, scalable planning as fleet grows", message:"Scalable investment planning across a growing fleet — with defensible repowering decisions aligned to financial and ESG objectives." },
+
+  { id:"nuclear", title:"Small Nuclear Generation", sub:"Europe", regions:["EUR"], ind:["Nuclear"], next:true, fit:{ size:"Nuclear operator or SMR developer, safety-critical asset base", capital:"Long-lived, high-scrutiny capital program" }, good:["Nuclear regulator requires traceable, auditable investment justification","Life extension or SMR deployment investment decisions in scope","Government energy security mandate driving nuclear capital"], bad:["No regulatory oversight of capital decisions","Purely operational nuclear site without capital investment decisions"], triggers:["SMR development and deployment investment planning","Life extension or decommissioning capital decisions","Government energy security mandate"], champion:"Capital Program Director or Asset Strategy Director", champDesc:"Must satisfy nuclear regulator and government oversight simultaneously", message:"Safety-case-aligned investment planning with a clear, auditable rationale for every capital decision — built to withstand nuclear regulator scrutiny." },
+
+  { id:"mining", title:"Mining", sub:"Global", regions:["AMER","EUR","APJ","MEA"], ind:["Mining"], next:true, fit:{ size:"Large diversified miner or single-commodity operator", capital:"$500M+ annual sustaining capital" }, good:["Sustaining capital program with safety and ESG obligations","Mine life extension vs. greenfield trade-off decisions required","Board or investor demanding defensible capital allocation"], bad:["Junior miner or exploration-stage company","No sustaining capital program — purely development capex"], triggers:["Commodity cycle tightening pressure on sustaining capital efficiency","ESG / Scope 3 commitments requiring investment alignment","Safety or tailings management driving risk-based prioritization"], champion:"SVP Technical Services or VP Capital Planning", champDesc:"Owns sustaining capital trade-offs across safety, ESG, and production", message:"Enterprise-wide capital optimization that puts safety, ESG, and production investment on the same scale — with defensible trade-offs for board and investor scrutiny." },
+
+  { id:"roads", title:"Roads & Highways", sub:"Europe", regions:["EUR"], ind:["Roads"], next:true, fit:{ size:"National highways authority or large concession operator", capital:"£/€500M+ capital program" }, good:["Government funder requires evidence-based capital justification","Multi-asset portfolio: road surface, structures, bridges, drainage","Safety and renewal investment competing for constrained budget"], bad:["Small local authority with no dedicated capital planning","Operator with no infrastructure ownership"], triggers:["Government roads investment program (RIS3 or equivalent)","Bridge and structure lifecycle investment decisions","Net-zero and sustainability commitments affecting capital planning"], champion:"Director of Asset Management or Head of Capital Planning", champDesc:"Needs to prove optimal use of public capital to government funders", message:"Risk-based investment prioritization that gives government funders a traceable rationale and proves every capital dollar is optimally deployed." },
+
+  { id:"transit", title:"Transit & Metro", sub:"Global", regions:["AMER","EUR","APJ","MEA"], ind:["Transit"], next:true, fit:{ size:"Urban metro, light rail, or BRT operator, government-funded", capital:"Large renewal and expansion capital program" }, good:["Government funder requires rigorous investment justification","Multi-asset portfolio: fleet, track, stations, systems","Safety and capacity investment competing for same budget"], bad:["Bus-only operator without infrastructure ownership","Fully privatized transit with no government funding accountability"], triggers:["Fleet or infrastructure renewal program","Government funding accountability for capital spend","Safety compliance or rolling stock lifecycle decisions"], champion:"Head of Asset Management or Capital Programs Director", champDesc:"Accountable to government funder for capital justification", message:"Transparent, defensible investment prioritization across transit assets — satisfying government funder accountability and proving optimal use of public capital." },
+
+  { id:"ogdown", title:"O&G Downstream", sub:"Refining & Petrochemicals — Global", regions:["AMER","EUR","APJ","MEA"], ind:["O&G Downstream"], next:true, fit:{ size:"Large refinery or integrated downstream operator", capital:"Significant turnaround and sustaining capital" }, good:["Complex turnaround and sustaining capital program","Safety and integrity investment competing with productivity capital","Long-term refinery transition strategy under active review"], bad:["Small single-unit refinery with no portfolio complexity","All investment decisions made by engineering contractor"], triggers:["Turnaround optimization and sustaining capital allocation","Refinery transition or low-carbon investment planning","Asset integrity and safety compliance pressure"], champion:"VP Asset Management or VP Capital Planning", champDesc:"Owns the sustaining and turnaround capital trade-off", message:"Defensible, risk-based investment planning that connects asset integrity to capital decisions — with full traceability for board and regulatory oversight." },
+
+];
+
+ 
+
+// ── BUILD CARD ────────────────────────────────────────────────────────────────
+
+function buildCard(d) {
+
+  var strip = d.next ? 'next' : 'cur';
+
+  var stag  = d.next ? '<span class="tag t-next">Next</span>' : '<span class="tag t-cur">Current</span>';
+
+  var goodLi = d.good.map(function(g){ return '<li><span style="color:var(--green);margin-right:5px">✓</span>' + g + '</li>'; }).join('');
+
+  var badLi  = d.bad.map(function(b){ return '<li><span style="color:var(--fuchsia);margin-right:5px">✕</span>' + b + '</li>'; }).join('');
+
+  var trigLi = d.triggers.map(function(t){ return '<li>' + t + '</li>'; }).join('');
+
+  return '<div class="card" id="c-' + d.id + '" data-regions="' + d.regions.join(',') + '" data-ind="' + d.ind.join(',') + '" data-next="' + d.next + '">'
+
+    + '<div class="c-strip ' + strip + '"></div><div class="c-body">'
+
+    + '<div class="c-head"><div><div class="c-title">' + d.title + '</div><div class="c-sub">' + d.sub + '</div></div>'
+
+    + '<div class="tag-col"><span class="tag t-reg">' + (d.regions.length >= 4 ? 'Global' : d.regions.join(' · ')) + '</span>' + stag + '</div></div>'
+
+    + '<div class="c-section"><div class="c-label">Organization fit</div>'
+
+    + '<div style="font-size:12px;color:var(--body);margin-bottom:8px">' + d.fit.size + ' &nbsp;·&nbsp; ' + d.fit.capital + '</div>'
+
+    + '<div class="fit-row">'
+
+    + '<div class="fit-item good"><div style="color:var(--green);font-size:11px;font-weight:700;margin-bottom:4px">✓ GOOD FIT</div><ul style="list-style:none">' + goodLi + '</ul></div>'
+
+    + '<div class="fit-item bad"><div style="color:var(--fuchsia);font-size:11px;font-weight:700;margin-bottom:4px">✕ POOR FIT</div><ul style="list-style:none">' + badLi + '</ul></div>'
+
+    + '</div></div>'
+
+    + '<div class="c-section"><div class="c-label">Buying triggers — look for these</div><ul class="trigger-list">' + trigLi + '</ul></div>'
+
+    + '<div class="c-section"><div class="c-label">Find this person first</div>'
+
+    + '<div class="champion-row"><div style="font-size:14px;flex-shrink:0">🎯</div>'
+
+    + '<div><div class="champ-role">' + d.champion + '</div><div class="champ-desc">' + d.champDesc + '</div></div></div></div>'
+
+    + '<div class="c-section" style="margin-bottom:0"><div class="c-label">One message that lands</div>'
+
+    + '<div class="c-message">' + d.message + '</div></div>'
+
+    + '</div></div>';
+
+}
+
+ 
+
+// ── STATE ─────────────────────────────────────────────────────────────────────
+
+var activeRegion = "all", activeInd = "all", activeScope = "all";
+
+ 
+
+// ── DROPDOWNS ─────────────────────────────────────────────────────────────────
+
+function ddToggle(btnEl, event) {
+
+  if (event) event.stopPropagation();
+
+  document.querySelectorAll('.dd-menu.floating').forEach(function(m){ m.remove(); });
+
+  var wrap  = btnEl.closest('.dd-wrap');
+
+  var menu  = wrap.querySelector('.dd-menu');
+
+  var r     = btnEl.getBoundingClientRect();
+
+  var clone = menu.cloneNode(true);
+
+  clone.classList.add('floating');
+
+  clone.style.top   = (r.bottom + 4) + 'px';
+
+  clone.style.left  = r.left + 'px';
+
+  clone.style.width = Math.max(r.width, 220) + 'px';
+
+  var f = menu.querySelector('.dd-option[data-f]');
+
+  if (f) {
+
+    var cf = f.getAttribute('data-f');
+
+    var cv = (cf === 'ind' ? activeInd : cf === 'scope' ? activeScope : activeRegion);
+
+    clone.querySelectorAll('.dd-option').forEach(function(opt){ opt.classList.toggle('selected', opt.getAttribute('data-v') === cv); });
+
+  }
+
+  clone.querySelectorAll('.dd-option').forEach(function(opt){
+
+    opt.addEventListener('click', function(e){
+
+      e.stopPropagation();
+
+      ddSelect(opt.getAttribute('data-f'), opt.getAttribute('data-v'), opt.textContent.trim().replace(/^✓\s*/,''));
+
+    });
+
+  });
+
+  document.body.appendChild(clone);
+
+}
+
+ 
+
+function ddSelect(f, v, labelText) {
+
+  if (f === 'ind')    activeInd    = v;
+
+  if (f === 'scope')  activeScope  = v;
+
+  if (f === 'region') activeRegion = v;
+
+  var labelEl = document.getElementById('dd-' + f + '-label');
+
+  if (labelEl) labelEl.textContent = labelText;
+
+  var wrap = document.getElementById('dd-' + f);
+
+  if (wrap) {
+
+    wrap.querySelectorAll('.dd-option').forEach(function(o){ o.classList.toggle('selected', o.getAttribute('data-v') === v); });
+
+    var btn = wrap.querySelector('.dd-btn');
+
+    btn.classList.remove('active','active-reg');
+
+    if (v !== 'all') btn.classList.add(f === 'region' ? 'active-reg' : 'active');
+
+  }
+
+  document.querySelectorAll('.dd-menu.floating').forEach(function(m){ m.remove(); });
+
+  applyFilters();
+
+}
+
+ 
+
+window.addEventListener('click', function(){ document.querySelectorAll('.dd-menu.floating').forEach(function(m){ m.remove(); }); });
+
+ 
+
+// ── FILTER ────────────────────────────────────────────────────────────────────
+
+function applyFilters() {
+
+  var visible = 0;
+
+  document.querySelectorAll('.card').forEach(function(card){
+
+    var regions = card.dataset.regions.split(',');
+
+    var inds    = card.dataset.ind.split(',');
+
+    var isNext  = card.dataset.next === 'true';
+
+    var scopeOk  = activeScope === 'all' || (activeScope === 'current' && !isNext) || (activeScope === 'next' && isNext);
+
+    var regionOk = activeRegion === 'all' || regions.indexOf(activeRegion) > -1;
+
+    var indOk    = activeInd === 'all';
+
+    if (!indOk) {
+
+      if (activeInd === 'Water-uki') { indOk = card.id === 'c-water-uki'; }
+
+      else { var needle = activeInd.replace('&amp;','&'); indOk = inds.some(function(i){ return i === needle; }); }
+
+    }
+
+    if (scopeOk && regionOk && indOk) { card.classList.remove('hidden'); visible++; }
+
+    else { card.classList.add('hidden'); }
+
+  });
+
+  var countEl = document.getElementById('count');
+
+  if (countEl) countEl.textContent = visible;
+
+  var empty = document.getElementById('empty');
+
+  if (empty) empty.style.display = visible === 0 ? 'block' : 'none';
+
+  var isFiltered = activeRegion !== 'all' || activeInd !== 'all' || activeScope !== 'all';
+
+  var clearBtn = document.getElementById('clear-btn');
+
+  if (clearBtn) clearBtn.classList.toggle('show', isFiltered);
+
+  var hint = document.getElementById('fhint');
+
+  if (hint) {
+
+    if (activeRegion !== 'all' && visible > 0) { hint.textContent = 'Showing ' + visible + ' profile' + (visible !== 1 ? 's' : '') + ' in ' + activeRegion + '. Some industries are region-specific.'; hint.classList.add('show'); }
+
+    else { hint.classList.remove('show'); }
+
+  }
+
+}
+
+ 
+
+function clearAll() {
+
+  activeRegion = 'all'; activeInd = 'all'; activeScope = 'all';
+
+  ['ind','scope','region'].forEach(function(f){
+
+    var wrap = document.getElementById('dd-' + f);
+
+    if (!wrap) return;
+
+    wrap.querySelectorAll('.dd-option').forEach(function(o){ o.classList.toggle('selected', o.getAttribute('data-v') === 'all'); });
+
+    var first = wrap.querySelector('.dd-option[data-v="all"]');
+
+    var labelEl = document.getElementById('dd-' + f + '-label');
+
+    if (first && labelEl) labelEl.textContent = first.textContent.trim().replace(/^✓\s*/,'');
+
+    wrap.querySelector('.dd-btn').classList.remove('active','active-reg');
+
+  });
+
+  document.querySelectorAll('.dd-menu.floating').forEach(function(m){ m.remove(); });
+
+  applyFilters();
+
+}
+
+ 
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+
+var grid = document.getElementById('grid');
+
+DATA.forEach(function(d){ grid.insertAdjacentHTML('beforeend', buildCard(d)); });
+
+grid.insertAdjacentHTML('beforeend', '<div id="empty" class="empty" style="display:none"><h3>No profiles match</h3><p>Try adjusting the filters above.</p></div>');
+
+applyFilters();
+
+ 
+
+www.copperleaf.com
+
+ 
